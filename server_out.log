@@ -1,0 +1,4 @@
+python-dotenv not installed; environment variables will be loaded from the OS environment only.
+ * Serving Flask app 'app'
+ * Debug mode: on
+python-dotenv not installed; environment variables will be loaded from the OS environment only.

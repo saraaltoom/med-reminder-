@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MedReminder</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">MedReminder 💊</div>
+    <button class="btn btn-outline" id="continueBtn">استمر</button>
+  </header>
+
+  <main class="main-content">
+
+    <!-- الترحيب -->
+    <section class="screen screen-active" id="welcomeScreen">
+      <div class="card hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">مرحبا بك في</span>
+          <h1>منصة تذكير الأدوية الذكية</h1>
+          <p>تابع تناول الأدوية، وتواصل مع طبيبك، وادير جدولك الصحي بسهولة تامة.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-action="goChooseUser">ابدأ الآن</button>
+            <button class="btn btn-secondary" data-action="goDashboard">عرض التطبيق</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="phone-mockup">
+            <div class="phone-header"></div>
+            <div class="phone-body">
+              <div class="pill-card">
+                <p class="pill-title">Linexopen</p>
+                <span class="pill-time">08:00 AM</span>
+              </div>
+              <div class="progress-row"><span>اليوم</span><span>2/4 أدوية</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- اختيار نوع المستخدم -->
+    <section class="screen" id="chooseUserScreen">
+      <div class="card small-card">
+        <h2>اختر نوع المستخدم</h2>
+        <p>هل ستستخدم التطبيق كمريض أم كطبيب؟</p>
+        <div class="split-actions">
+          <button class="btn btn-primary" data-action="chooseCaregiver">🩺 طبيب</button>
+          <button class="btn btn-primary" data-action="choosePatient">🧑‍⚕️ مريض</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- تسجيل الدخول -->
+    <section class="screen" id="loginScreen">
+      <div class="card form-card">
+        <h2 id="loginTitle">تسجيل الدخول</h2>
+        <p id="loginSubtitle">أدخل بياناتك للمتابعة</p>
+        <form id="loginForm">
+          <label>البريد الإلكتروني
+            <input type="email" id="loginEmail" placeholder="example@mail.com" required/>
+          </label>
+          <label>كلمة المرور
+            <input type="password" id="loginPassword" placeholder="********" required/>
+          </label>
+          <button class="btn btn-primary" type="submit">تسجيل الدخول</button>
+        </form>
+        <p class="form-note">ليس لديك حساب؟ <button class="link-btn" id="showSignup">اشترك الآن</button></p>
+      </div>
+    </section>
+
+    <!-- إنشاء حساب -->
+    <section class="screen" id="signupScreen">
+      <div class="card form-card">
+        <h2 id="signupTitle">إنشاء حساب جديد</h2>
+        <p id="signupSubtitle">سجل الحساب المناسب لك</p>
+        <form id="signupForm">
+          <label>الاسم الكامل<input type="text" id="signupName" placeholder="اسمك" required/></label>
+          <label>البريد الإلكتروني<input type="email" id="signupEmail" placeholder="example@mail.com" required/></label>
+          <label>كلمة المرور<input type="password" id="signupPassword" placeholder="********" required/></label>
+          <button class="btn btn-primary" type="submit">إنشاء الحساب</button>
+        </form>
+        <p class="form-note">لديك حساب؟ <button class="link-btn" id="showLogin">سجل دخول</button></p>
+      </div>
+    </section>
+
+    <!-- التحقق من الإيميل -->
+    <section class="screen" id="verifyScreen">
+      <div class="card form-card">
+        <h2>📧 تحقق من بريدك</h2>
+        <p id="verifyMsg">أرسلنا رمز مكون من 6 أرقام إلى بريدك الإلكتروني</p>
+        <form id="verifyForm">
+          <label>رمز التحقق
+            <input type="text" id="verifyCode" placeholder="123456" maxlength="6" required/>
+          </label>
+          <button class="btn btn-primary" type="submit">تأكيد</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- لوحة التحكم -->
+    <section class="screen" id="dashboardScreen">
+      <div class="dashboard-header">
+        <div>
+          <p class="eyebrow">مرحباً، <span id="userNameDisplay">المستخدم</span></p>
+          <h2 id="dashboardTitle">لوحة التحكم</h2>
+        </div>
+        <button class="btn btn-outline" id="logoutBtn">تسجيل الخروج</button>
+      </div>
+
+      <div class="grid-cards">
+        <div class="info-card">
+          <p>التنبيه القادم</p>
+          <h3 id="nextReminder">--:--</h3>
+          <span id="nextMedName">—</span>
+        </div>
+        <div class="info-card info-card-secondary">
+          <p>إجمالي الأدوية</p>
+          <h3 id="todayCount">0</h3>
+        </div>
+        <div class="info-card info-card-secondary">
+          <p>تم أخذها اليوم</p>
+          <h3 id="takenCount">0</h3>
+        </div>
+      </div>
+
+      <!-- قسم المريض: أدويته -->
+      <div id="patientMedSection" class="list-section">
+        <div class="section-heading">
+          <h3>💊 أدويتي</h3>
+          <button class="btn btn-primary btn-small" data-action="openAddMed">+ أضف دواء</button>
+        </div>
+        <div class="table-card" id="medicationList"></div>
+      </div>
+
+      <!-- قسم الطبيب: مرضاه -->
+      <div id="doctorSection" class="list-section" style="display:none">
+        <div class="section-heading">
+          <h3>👥 مرضاي</h3>
+          <button class="btn btn-primary btn-small" data-action="openLinkPatient">+ ربط مريض</button>
+        </div>
+        <div class="table-card" id="patientList"></div>
+      </div>
+    </section>
+
+    <!-- السجل الطبي -->
+    <section class="screen" id="medicalRecordScreen">
+      <div class="card form-card">
+        <h2>📋 السجل الطبي</h2>
+        <form id="medicalRecordForm">
+          <label>العمر<input type="number" id="recAge" placeholder="25"/></label>
+          <label>فصيلة الدم
+            <select id="recBlood">
+              <option value="">اختر</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </label>
+          <label>الحساسية (إن وجدت)<input type="text" id="recAllergies" placeholder="مثال: البنسلين"/></label>
+          <label>الأمراض المزمنة<input type="text" id="recChronic" placeholder="مثال: السكري، ضغط الدم"/></label>
+          <label>ملاحظات إضافية<input type="text" id="recNotes" placeholder="أي معلومات أخرى"/></label>
+          <button class="btn btn-primary" type="submit">حفظ السجل</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- شاشة المريض للطبيب (إضافة دواء لمريض) -->
+    <section class="screen" id="patientDetailScreen">
+      <div class="card form-card">
+        <button class="btn btn-outline btn-small" data-action="backToDoctor" style="margin-bottom:16px">← رجوع</button>
+        <h2 id="patientDetailName">تفاصيل المريض</h2>
+        <div id="patientRecordView" class="record-view"></div>
+        <div class="section-heading" style="margin-top:24px">
+          <h3>💊 أدوية المريض</h3>
+          <button class="btn btn-primary btn-small" data-action="openAddMedForPatient">+ إضافة دواء</button>
+        </div>
+        <div class="table-card" id="patientMedList"></div>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section class="screen" id="settingsScreen">
+      <div class="card form-card">
+        <h2>⚙️ الإعدادات</h2>
+        <form id="settingsForm">
+          <label>وقت التنبيه الافتراضي<input type="time" id="defaultReminderTime" value="08:00"/></label>
+          <label>تنبيهات البريد الإلكتروني
+            <select id="emailAlert">
+              <option value="enabled">مفعلة</option>
+              <option value="disabled">معطلة</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="submit">حفظ التغييرات</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- الشات -->
+    <section class="screen" id="chatScreen">
+      <div class="card form-card" style="display:flex; flex-direction:column; height:80vh">
+        <h2>💬 الرسائل</h2>
+        <div style="display:flex; gap:16px; flex:1; overflow:hidden">
+          <div style="width:200px; border-right:1px solid #e2e8f0; overflow-y:auto">
+            <h4 style="padding:8px;font-size:0.9rem;color:#64748b">جهات الاتصال</h4>
+            <div id="chatContactsList"></div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column">
+            <div id="chatMessagesContainer" style="flex:1; overflow-y:auto; padding:16px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:12px"></div>
+            <div style="display:flex; gap:8px">
+              <input type="text" id="chatInput" placeholder="اكتب رسالتك..." style="flex:1; padding:12px; border:1px solid #e2e8f0; border-radius:8px"/>
+              <button id="chatSendBtn" class="btn btn-primary" style="padding:12px 20px">إرسال</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" style="display:none">
+    <button class="nav-item active" data-screen="dashboardScreen">🏠 الرئيسية</button>
+    <button class="nav-item" data-screen="medicalRecordScreen">📋 سجلي</button>
+    <button class="nav-item" data-screen="chatScreen">💬 الرسائل</button>
+    <button class="nav-item" data-screen="settingsScreen">⚙️ الإعدادات</button>
+  </nav>
+</div>
+
+<!-- Modal: إضافة دواء -->
+<div class="modal" id="addMedModal">
+  <div class="modal-card">
+    <h3>إضافة دواء</h3>
+    <form id="addMedForm">
+      <label>اسم الدواء<input type="text" id="medName" placeholder="Linexopen" required/></label>
+      <label>الجرعة<input type="text" id="medDose" placeholder="2 كبسولات" required/></label>
+      <label>وقت التذكير<input type="time" id="medTime" required/></label>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" data-action="closeModal">إلغاء</button>
+        <button class="btn btn-primary" type="submit">حفظ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: ربط مريض -->
+<div class="modal" id="linkPatientModal">
+  <div class="modal-card">
+    <h3>ربط مريض جديد</h3>
+    <form id="linkPatientForm">
+      <label>البريد الإلكتروني للمريض
+        <input type="email" id="patientEmailInput" placeholder="patient@mail.com" required/>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" data-action="closeLinkModal">إلغاء</button>
+        <button class="btn btn-primary" type="submit">ربط</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
